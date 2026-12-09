@@ -1,4 +1,4 @@
-/* Galaxies — gx-life.js: life in the universe
+/* Life — lf-life.js: life in the universe
  * - Habitable zone: conservative edges 0.99√L and 1.67√L AU (Kopparapu et al. 2013: moist/runaway greenhouse to maximum greenhouse),
  *   equilibrium temperature T = 278.6 K × (1 − A)^¼ L^¼ / √d, star lifetime from Stellar Life's relation.
  * - Drake equation with presets and the implied typical distance between civilizations.
@@ -182,10 +182,12 @@
   let tabOpen = false, vis = true, io = null;
   const set = () => { open = tabOpen && vis && !document.hidden; if (open && !raf) { last = 0; raf = requestAnimationFrame(loop); } };
   document.addEventListener('visibilitychange', set);
-  global.GXLife = {
-    setOpen(on) {
-      tabOpen = on;
-      if (on) { init(); update(); drake(); if (!io) { io = new IntersectionObserver((e) => { vis = e[0].isIntersecting; set(); }); io.observe($('#hzCanvas')); } }
+  // called by lf-app.js on every tab switch; the orbit animation runs only on the habitable-zone tab
+  global.LFLife = {
+    show(id) {
+      init(); tabOpen = id === 'hz';
+      if (tabOpen) { update(); if (!io) { io = new IntersectionObserver((e) => { vis = e[0].isIntersecting; set(); }); io.observe($('#hzCanvas')); } }
+      if (id === 'seti') drake();
       set();
     },
     Teq, hz, S, D,

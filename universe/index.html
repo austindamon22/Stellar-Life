@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Universe of Galaxies · Stellar Life</title>
+<meta name="description" content="How galaxies grew and where they are: redshift and lookback time, galaxy collisions and mergers, the cosmic web and dark matter. Interactive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+<header class="masthead">
+<nav class="site-nav wrap" aria-label="Site">
+  <a class="site-brand" href="../index.html">Stellar Life</a>
+  <div class="site-links">
+    <a href="../stars/index.html">Stars</a>
+    <a href="../blackholes/index.html">Black holes</a>
+    <a href="../galaxies/index.html">Galaxies</a>
+    <a href="../universe/index.html" aria-current="page">Universe</a>
+    <a href="../big-bang/index.html">Big Bang</a>
+    <a href="../life/index.html">Life</a>
+    <a href="../solar-system/earth/index.html">Earth</a>
+    <a href="../solar-system/small-bodies/index.html">Small bodies</a>
+    <a href="../tools/index.html">Tools</a>
+    <a href="../missions/index.html">Missions</a>
+    <a href="../sources.html">Sources</a>
+  </div>
+</nav>
+  <div class="wrap masthead-inner">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 8 L13 14 L22 9 L28 16 M13 14 L11 24 L20 27 L28 16 M11 24 L4 20"/></g><g fill="currentColor"><circle cx="13" cy="14" r="2.4"/><circle cx="28" cy="16" r="1.8"/><circle cx="11" cy="24" r="1.8"/><circle cx="22" cy="9" r="1.4"/><circle cx="4" cy="8" r="1.2"/><circle cx="20" cy="27" r="1.4"/><circle cx="4" cy="20" r="1.2"/></g></svg>
+      <div>
+        <h1>The Universe of Galaxies</h1>
+        <p class="tagline">How galaxies grew, merged and gathered into the cosmic web. Looking far away is looking back in time.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Topics">
+    <button role="tab" id="tab-lookback" aria-controls="lookback" aria-selected="true">Looking back in time</button>
+    <button role="tab" id="tab-mergers" aria-controls="mergers" aria-selected="false">Mergers</button>
+    <button role="tab" id="tab-uquiz" aria-controls="uquiz" aria-selected="false">Quiz</button>
+  </nav>
+
+  <section id="lookback" role="tabpanel" aria-labelledby="tab-lookback" class="panel">
+    <div class="panel-intro">
+      <h2>Looking back in time</h2>
+      <p>Light from distant galaxies is old, so telescopes are time machines: the farther we look, the younger the galaxies. Hubble's law turns a redshift into a distance and an age.</p>
+    </div>
+    <div class="gx-block">
+      <div class="hr-head"><h3>Redshift → lookback time</h3><p class="sub">Pick a redshift and see when the light left. Flat universe with Planck 2018 values: H<sub>0</sub> = 67.7 km/s/Mpc, 31% matter, 69% dark energy.</p></div>
+      <div class="gx-two">
+        <div class="gx-ctrl">
+          <label for="zS" class="probe-label">Redshift z <output id="zOut"></output></label>
+          <input id="zS" type="range" min="0" max="3000" step="1" value="652">
+          <div class="seg" role="group" aria-label="Examples" id="zEx"></div>
+        </div>
+        <div><div class="z-bar" id="zBar"></div><dl class="facts" id="zFacts"></dl></div>
+      </div>
+      <p class="note">Common mistake: z = 7 does <b>not</b> mean 7 times the speed of light. v = cz only works for small z. At large z, redshift measures how much space has stretched while the light travelled: 1 + z = (size of universe now) / (size then).</p>
+    </div>
+  </section>
+
+  <section id="mergers" role="tabpanel" aria-labelledby="tab-mergers" class="panel" hidden>
+    <div class="panel-intro">
+      <h2>Mergers: how galaxies grow</h2>
+      <p>Big galaxies were built from small ones. Collisions fling out tidal tails, trigger bursts of star formation and feed central black holes; mergers between spirals of similar size leave ellipticals. More on what a feeding black hole does to its galaxy on the <a href="../blackholes/index.html#feeding">Black holes</a> page.</p>
+    </div>
+    <div class="gx-block" style="margin-top:0">
+      <div class="hr-head"><h3>Galaxy collision</h3><p class="sub">Two disk galaxies swing past each other. Gravity's pull is stronger on the near side than the far side (tides), which flings out long tails of stars. Drag to rotate.</p></div>
+      <div class="gx-two">
+        <div class="gx-box gx-box-sq"><canvas id="mgCanvas" aria-label="Simulated collision of two disk galaxies"></canvas></div>
+        <div class="gx-ctrl">
+          <div class="seg" role="group" aria-label="Presets" id="mgPresets"></div>
+          <div class="gx-btns"><button type="button" class="btn btn-primary" id="mgPlay">Play</button><button type="button" class="btn" id="mgReset">Reset</button></div>
+          <p class="probe-label">Speed</p>
+          <div class="seg" role="group" aria-label="Simulation speed" id="mgSpeed"></div>
+          <label for="mgPeri" class="probe-label">Closest approach <output id="mgPeriOut"></output></label>
+          <input id="mgPeri" type="range" min="0.4" max="3" step="0.1" value="1">
+          <label for="mgTA" class="probe-label">Blue galaxy's tilt <output id="mgTAOut"></output></label>
+          <input id="mgTA" type="range" min="0" max="180" step="5" value="15">
+          <label for="mgTB" class="probe-label">Gold galaxy's tilt <output id="mgTBOut"></output></label>
+          <input id="mgTB" type="range" min="0" max="180" step="5" value="60">
+          <label for="mgQ" class="probe-label">Gold / blue mass <output id="mgQOut"></output></label>
+          <input id="mgQ" type="range" min="0.2" max="1" step="0.05" value="1">
+          <label class="toggle" for="mgDF"><input id="mgDF" type="checkbox" checked><span class="track" aria-hidden="true"></span>Dynamical friction (lets them merge)</label>
+          <p class="note">Tilt 0° = disk spins the same way the galaxies orbit (prograde): long tails. 180° = retrograde: almost no tails. Model: Toomre &amp; Toomre (1972) restricted N-body, ~8,400 stars; real mergers also have gas that crashes, makes starbursts, and feeds the black holes.</p>
+        </div>
+      </div>
+    </div>
+    <div class="gx-block">
+      <h3>How galaxies grew</h3>
+      <div class="bh-feats">
+        <div class="bh-feat gx-card"><b>Small first, big later</b><span>The first galaxies were small, clumpy and blue. Big galaxies were built by merging many small ones ("hierarchical" growth).</span></div>
+        <div class="bh-feat gx-card"><b>Cosmic noon</b><span>Star formation across the universe peaked ~10 billion years ago (z ≈ 2), the same era quasars were most common. Today's rate is ~10× lower.</span></div>
+        <div class="bh-feat gx-card"><b>Mergers make ellipticals</b><span>Two spirals that merge scramble their orderly orbits into a puffy, random swarm: an elliptical. Older estimates said the Milky Way and Andromeda merge in ~4.5 billion years; a 2025 study with Gaia and Hubble data gives only about even odds within 10 billion years.</span></div>
+        <div class="bh-feat gx-card"><b>The cosmic web</b><span>Galaxies gather in groups, clusters and superclusters strung along filaments around huge voids. The Milky Way is in the Local Group, at the edge of the Virgo Supercluster (part of Laniakea).</span></div>
+        <div class="bh-feat gx-card"><b>Dark matter is the scaffolding</b><span>Gas collected in the dark-matter clumps first; galaxies formed inside them. Clusters hold ~5–10× more dark matter than visible matter.</span></div>
+        <div class="bh-feat gx-card"><b>Lensing weighs clusters</b><span>A cluster's mass bends light from galaxies behind it into arcs (gravitational lensing). The bending gives the total mass, dark matter included: far more than the stars and hot gas.</span></div>
+        <div class="bh-feat gx-card"><b>What is dark matter?</b><span>Not dim stars or black holes (MACHOs): microlensing surveys found far too few. Probably an unknown particle (WIMPs, axions), but every detector so far has come up empty.</span></div>
+        <div class="bh-feat gx-card"><b>JWST surprise</b><span>The James Webb Space Telescope finds bright galaxies already at z &gt; 10, earlier and more of them than many models predicted. Active research.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="uquiz" role="tabpanel" aria-labelledby="tab-uquiz" class="panel" hidden>
+    <div class="panel-intro"><h2>Quiz</h2><p>Test what you've learned. Each answer explains the why.</p></div>
+    <div id="uQuiz" class="quiz"></div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Models are simplified and sized from published measurements.</p>
+  <p class="site-foot-links"><a href="../sources.html#universe">Sources &amp; simplifications</a><a href="../galaxies/index.html">← Galaxies</a><a href="../big-bang/index.html">The Big Bang →</a></p>
+</footer>
+<script src="../shared/cosmo.js"></script>
+<script src="../shared/tabs.js"></script>
+<script src="../shared/quiz.js"></script>
+<script src="js/un-merger.js"></script>
+<script src="js/un-app.js"></script>
+</body>
+</html>

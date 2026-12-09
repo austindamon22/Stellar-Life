@@ -17,7 +17,10 @@ Work happens in blocks. A block is one deliverable plus at most two quality roun
 | Page | Passing rounds | Notes |
 |---|---|---|
 | Life of a Star | 3 of 3 ✅ | done |
-| Galaxies & Cosmology | 3 of 3 ✅ | done |
+| Galaxies | 3 of 3 ✅ | trimmed Dec 2026 (evo/bang/life moved out; AGN overview links to Black holes → Feeding); re-review with the new pages |
+| The Universe of Galaxies | 0 of 3 | split out Dec 2026 (lookback, mergers); build-out is block 2.2 |
+| The Big Bang | 0 of 3 | split out Dec 2026 (expansion, CMB, helium + timeline, big questions); build-out is block 2.3 |
+| Life in the Universe | 0 of 3 | split out Dec 2026 (habitable zones, Drake, where to look); build-out is block 2.4 |
 | Tools of Astronomy | 3 of 3 ✅ | done |
 | Missions & Telescopes | 3 of 3 ✅ | done |
 | Earth | 3 of 3 ✅ | done (rounds 9–11) |
@@ -27,7 +30,9 @@ Work happens in blocks. A block is one deliverable plus at most two quality roun
 ## Blocks
 - [x] Public cleanup (course wording, meta tags), folder restructure, hub page, sources page
 - [x] Quality rounds until both existing pages have 3 passes
-- [ ] Split Life of a Star into 3 pages (life cycle · extremes · measuring) and Galaxies into 3–4 pages, with a shared quiz engine
+- [x] Split Galaxies into Galaxies · Universe · Big Bang · Life, with a shared quiz engine (`shared/quiz.js`), tab controller (`shared/tabs.js`) and cosmology model (`shared/cosmo.js`)
+- [ ] Build out Universe, Big Bang and Life pages (HANDOFF 2.2–2.4)
+- [ ] Split Life of a Star into 3 pages (life cycle · extremes · measuring), using the shared quiz engine
 - [x] Tools of Astronomy (built): spectrograph (prism vs grating, emission/absorption, element fingerprints, Doppler) and telescopes (refractor vs reflector ray-trace, chromatic aberration, light-gathering ∝ D², resolution 1.22λ/D, "what can my telescope see?")
 - [x] Missions & Telescopes (built): space telescopes, probes and rovers, ground giants; instruments and detector types; discoveries; spectrum filter, mirror sizes to scale, orbit map, launch timeline
 - [x] Solar System · Earth (built; in review): interior cutaway, plate tectonics, rock cycle, volcanoes, water cycle and erosion, atmosphere and magnetosphere, the Moon and tides
@@ -39,3 +44,4 @@ Work happens in blocks. A block is one deliverable plus at most two quality roun
 - 2026-10-31: Tools + Missions pages built; Earth page in progress (solar-system/earth/). Repo layout changes from flat files to folders on next push.
 - 2026-11-01: four pages at 3/3. Earth in review. Next: Earth to 3/3, then small bodies (asteroids, comets, Kuiper belt), then split Stars/Galaxies pages. Push blocked until the Claude GitHub App is installed on the repo.
 - 2026-11-13: all seven pages at 3/3. Added Black holes page. Next: one page per planet and its moons; split Stars/Galaxies into smaller pages; known leftover: 'inner Oort cloud' label overlap on phone (small bodies).
+- 2026-12-09: block 2.1 done: Galaxies split into galaxies/, universe/, big-bang/, life/. Old #evo/#bang/#life links redirect. Nav, hub cards and sources split on every page. Known leftovers carried into 2.2–2.4: the moved charts clamp phone text to 9.5 px (rule is ≥11.5 px), AGN 'narrow-line region' label overlaps on phone, Life orbit canvas clips the 'your planet' label at large distances.

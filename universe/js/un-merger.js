@@ -1,4 +1,4 @@
-/* Galaxies — gx-merger.js
+/* Universe — un-merger.js
  * Galaxy collision in the style of Toomre & Toomre (1972): two softened point-mass
  * galaxies on a parabolic orbit, each carrying a disk of test-particle stars.
  * Units: G = 1, length 10 kpc, mass 10^11 M☉, so the time unit is ~47 Myr.

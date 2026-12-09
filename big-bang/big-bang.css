@@ -1,0 +1,4 @@
+/* Big Bang page — page-local styles (prefix bb-) */
+.cmb-map { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; }
+/* timeline: notes in place of a temperature before inflation ends */
+.tl-out .tl-T small { display: inline-block; font-size: 0.6em; font-weight: 500; line-height: 1.4; }

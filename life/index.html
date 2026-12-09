@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Life in the Universe · Stellar Life</title>
+<meta name="description" content="Life in the universe: habitable zones around real stars and planets, the Drake equation, and where to look for life in our Solar System. Interactive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+<header class="masthead">
+<nav class="site-nav wrap" aria-label="Site">
+  <a class="site-brand" href="../index.html">Stellar Life</a>
+  <div class="site-links">
+    <a href="../stars/index.html">Stars</a>
+    <a href="../blackholes/index.html">Black holes</a>
+    <a href="../galaxies/index.html">Galaxies</a>
+    <a href="../universe/index.html">Universe</a>
+    <a href="../big-bang/index.html">Big Bang</a>
+    <a href="../life/index.html" aria-current="page">Life</a>
+    <a href="../solar-system/earth/index.html">Earth</a>
+    <a href="../solar-system/small-bodies/index.html">Small bodies</a>
+    <a href="../tools/index.html">Tools</a>
+    <a href="../missions/index.html">Missions</a>
+    <a href="../sources.html">Sources</a>
+  </div>
+</nav>
+  <div class="wrap masthead-inner">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="3" fill="currentColor"/><circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="3.2" opacity=".35"/><circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="23.1" cy="8.9" r="2.2" fill="currentColor"/></svg>
+      <div>
+        <h1>Life in the Universe</h1>
+        <p class="tagline">Life as we know it needs liquid water, energy and time. Where could those come together, and how would we ever know?</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Topics">
+    <button role="tab" id="tab-hz" aria-controls="hz" aria-selected="true">Habitable zones</button>
+    <button role="tab" id="tab-seti" aria-controls="seti" aria-selected="false">The Drake equation</button>
+    <button role="tab" id="tab-search" aria-controls="search" aria-selected="false">Where to look</button>
+    <button role="tab" id="tab-lquiz" aria-controls="lquiz" aria-selected="false">Quiz</button>
+  </nav>
+
+  <section id="hz" role="tabpanel" aria-labelledby="tab-hz" class="panel">
+    <div class="panel-intro">
+      <h2>The habitable zone</h2>
+      <p>Life as we know it needs liquid water on a planet's surface. Too close to its star and the water boils away; too far and it freezes. Pick a star and a planet and see where it lands.</p>
+    </div>
+    <div class="gx-two">
+      <div class="gx-box gx-box-sq"><canvas id="hzCanvas" aria-label="Top-down view of a star, its habitable zone and a planet's orbit"></canvas></div>
+      <div class="gx-ctrl">
+        <h3>Could it hold water?</h3>
+        <p class="probe-label">Star</p>
+        <div class="seg" role="group" aria-label="Star type" id="hzStars"></div>
+        <p class="probe-label">Real planets</p>
+        <div class="seg" role="group" aria-label="Real planets" id="hzPlanets"></div>
+        <label for="hzD" class="probe-label">Planet's distance <output id="hzDOut"></output></label>
+        <input id="hzD" type="range" min="0" max="1000" step="1">
+        <label for="hzA" class="probe-label">Albedo (fraction of light reflected) <output id="hzAOut"></output></label>
+        <input id="hzA" type="range" min="0" max="0.9" step="0.01" value="0.3">
+        <dl class="facts" id="hzOut"></dl>
+        <p class="note" id="hzNote"></p>
+        <p class="formula">T<sub>eq</sub> = 278.6 K × (1 − A)<sup>¼</sup> L<sup>¼</sup> / √d &nbsp;·&nbsp; zone ≈ 0.99√L to 1.67√L&nbsp;AU</p>
+        <p class="note">Zone edges from Kopparapu et al. (2013), conservative limits: inner edge where a moist / runaway greenhouse drives the oceans off, outer edge where even a thick CO₂ atmosphere can't keep water liquid. Scaled with √L; real edges also shift with the star's colour. The equilibrium temperature ignores the greenhouse effect, which is why Earth's comes out at a frozen 255 K.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="seti" role="tabpanel" aria-labelledby="tab-seti" class="panel" hidden>
+    <div class="panel-intro">
+      <h2>Is anyone out there?</h2>
+      <p>We know of exactly one inhabited planet. The Drake equation breaks the question "how many civilizations share our galaxy?" into steps, some measured and some pure guesswork.</p>
+    </div>
+    <div class="gx-block" style="margin-top:0">
+      <div class="hr-head"><h3>The Drake equation</h3><p class="sub">Frank Drake's 1961 way of organizing our ignorance: N = R* × f<sub>p</sub> × n<sub>e</sub> × f<sub>l</sub> × f<sub>i</sub> × f<sub>c</sub> × L. The first three are now measured; the last four are guesses.</p></div>
+      <div class="gx-two">
+        <div class="gx-ctrl"><div class="seg" role="group" aria-label="Estimates" id="dkPre"></div><div id="dkTerms" class="dk-terms"></div></div>
+        <div class="dk-result">
+          <p class="h">Civilizations signalling in the Milky Way now</p>
+          <p class="dk-n" id="dkN"></p>
+          <p id="dkMsg"></p>
+          <div class="tr-callout"><div><p class="h">Measured</p><p>R* ≈ 1.5–3 stars per year. Kepler showed nearly every star has planets (f<sub>p</sub> ≈ 1), and roughly 10–40% of Sun-like stars have a rocky planet in the habitable zone.</p></div><div><p class="h">Unknown</p><p>How easily life starts, whether it gets smart, and how long civilizations last could each be anything from ~1 to almost 0. The answer spans from "none but us" to millions.</p></div></div>
+          <p class="note">The Fermi paradox: if civilizations were common and long-lived, why haven't we seen any? Possible answers range from "life is rare" to "they don't last" to "we haven't looked enough". SETI has searched only a tiny fraction of stars and frequencies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="search" role="tabpanel" aria-labelledby="tab-search" class="panel" hidden>
+    <div class="panel-intro">
+      <h2>Where to look</h2>
+      <p>The best places to search for life beyond Earth may be in our own Solar System: old riverbeds on Mars and oceans hidden under the ice of moons.</p>
+    </div>
+    <div class="gx-block" style="margin-top:0">
+      <h3>Where to look in our Solar System</h3>
+      <div class="bh-feats">
+        <div class="bh-feat gx-card"><b>Mars</b><span>Had rivers and lakes ~3.5 billion years ago. Rovers find organic molecules and ancient lakebeds; any life today would be underground.</span></div>
+        <div class="bh-feat gx-card"><b>Europa</b><span>Jupiter's moon hides a salty ocean under its ice, kept liquid by tidal heating. NASA's Europa Clipper arrives in 2030.</span></div>
+        <div class="bh-feat gx-card"><b>Enceladus</b><span>Saturn's small moon sprays its ocean into space. Cassini flew through the plumes and found water, salts, organics and hydrogen: food for microbes on Earth.</span></div>
+        <div class="bh-feat gx-card"><b>Titan</b><span>Lakes of liquid methane and a thick atmosphere; a water ocean deep inside. NASA's Dragonfly drone launches in 2028.</span></div>
+        <div class="bh-feat gx-card"><b>Life's ingredients are common</b><span>The Miller–Urey experiment (1952) made amino acids from simple gases and sparks. Meteorites carry amino acids; space is full of organic molecules.</span></div>
+        <div class="bh-feat gx-card"><b>Extremophiles</b><span>Earth microbes live in boiling vents, acid, ice and rock kilometres down. Life's range is wider than "Earth-like" suggests.</span></div>
+      </div>
+      <div class="tr-callout"><div><p class="h">Common mistake</p><p><b>"Near the habitable zone" or even in it doesn't mean habitable.</b> Venus sits well inside the inner edge and is 737 K; Mars is inside the outer edge and frozen. The zone only says liquid water is <i>possible</i> on the surface with a suitable atmosphere.</p></div><div><p class="h">What we know now</p><p>JWST reads exoplanet atmospheres. Claims of possible biosignature gases (e.g. on K2-18 b) have so far not held up to scrutiny; the hunt for oxygen plus methane together goes on.</p></div></div>
+    </div>
+  </section>
+
+  <section id="lquiz" role="tabpanel" aria-labelledby="tab-lquiz" class="panel" hidden>
+    <div class="panel-intro"><h2>Quiz</h2><p>Test what you've learned. Each answer explains the why.</p></div>
+    <div id="lQuiz" class="quiz"></div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Models are simplified and sized from published measurements.</p>
+  <p class="site-foot-links"><a href="../sources.html#life">Sources &amp; simplifications</a><a href="../big-bang/index.html">← The Big Bang</a><a href="../missions/index.html">Missions &amp; telescopes →</a></p>
+</footer>
+<script src="../shared/tabs.js"></script>
+<script src="../shared/quiz.js"></script>
+<script src="js/lf-life.js"></script>
+<script src="js/lf-app.js"></script>
+</body>
+</html>

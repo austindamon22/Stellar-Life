@@ -39,6 +39,7 @@
       if (on && focus) t.focus();
     });
     store.set('tab', id);
+    if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
     const nav = $('.gx-tabs'), on = tabs.find((t) => t.getAttribute('aria-controls') === id);
     if (nav && on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
     Object.entries(onTab).forEach(([k, fn]) => fn(k === id));
@@ -52,7 +53,11 @@
       if (e.key === 'End') { e.preventDefault(); showTab(tabs[tabs.length - 1].getAttribute('aria-controls'), true); }
     });
   });
-  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (tabs.some((t) => t.getAttribute('aria-controls') === h)) showTab(h); });
+  // tabs that moved to their own pages in Dec 2026: keep old links working
+  const MOVED = { evo: '../universe/index.html', bang: '../big-bang/index.html', life: '../life/index.html' };
+  const moved = (h) => { if (MOVED[h]) { location.replace(MOVED[h]); return true; } return false; };
+  if (moved(location.hash.slice(1))) return;
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (moved(h)) return; if (tabs.some((t) => t.getAttribute('aria-controls') === h)) showTab(h); });
 
   /* ================= Milky Way 3D ================= */
   const MW = (() => {
@@ -608,20 +613,6 @@
     $('#agnJet').addEventListener('change', (e) => { S.jet = e.target.checked; draw(); });
     return { draw };
   })();
-  function quasar() {
-    const L = Math.pow(10, +$('#qL').value), eff = +$('#qEff').value, M = Math.pow(10, +$('#qM').value);
-    const mdot = L / (eff * Math.pow(G.C_KMS * 1e3, 2));            // kg/s
-    const msunYr = mdot * G.YR_S / G.MSUN_KG, Ledd = 1.26e31 * M;
-    $('#qLOut').innerHTML = sig(L, 2) + ' W'; $('#qEffOut').textContent = (eff * 100).toFixed(1) + '%'; $('#qMOut').innerHTML = sig(M, 2) + ' M☉';
-    facts($('#qOut'), [
-      ['Compared with the Milky Way', sig(L / 9.6e36, 2) + '× brighter'],
-      ['Mass swallowed', `<b>${sig(msunYr, 2)} M☉ per year</b>`],
-      ['…in Earths per day', sig(msunYr * 332946 / 365.25, 2)],
-      ['Eddington limit for this mass', sig(Ledd, 2) + ' W'],
-      ['L / L<sub>Edd</sub>', sig(L / Ledd, 2) + (L > Ledd ? ' · <b style="color:var(--bad)">over the limit: needs a bigger hole</b>' : '')],
-    ]);
-  }
-  ['#qL', '#qEff', '#qM'].forEach((i) => $(i).addEventListener('input', quasar));
   function variability() {
     const v = +$('#vT').value, lo = Math.log10(3600), hi = Math.log10(10 * G.YR_S);
     const dt = Math.pow(10, lo + v / 1000 * (hi - lo));
@@ -633,9 +624,9 @@
   }
   $('#vT').addEventListener('input', variability);
   let agnInit = false;
-  onTab.agn = (on) => { if (on) { AGN.draw(); if (!agnInit) { agnInit = true; quasar(); variability(); } } };
+  onTab.agn = (on) => { if (on) { AGN.draw(); if (!agnInit) { agnInit = true; variability(); } } };
 
-  /* ================= Evolution ================= */
+  /* ================= Hubble's law (Galaxy types tab) ================= */
   const HUB = (() => {
     // Approximate distances (Mpc) and redshift velocities (km/s)
     const DATA = [['Andromeda', 0.78, -301], ['M81', 3.6, -34], ['Centaurus A', 3.8, 547], ['NGC 4258', 7.6, 448], ['M87 / Virgo', 16.8, 1284], ['Fornax cluster', 19, 1379], ['Hydra cluster', 50, 3777], ['Perseus cluster', 75, 5366], ['Coma cluster', 99, 6925]];
@@ -699,90 +690,7 @@
     return { draw, bestH };
   })();
 
-  // Flat ΛCDM with radiation (Planck 2018-like): age and lookback by integrating da / (a H(a))
-  const COS = { H0: 67.7, Om: 0.31, Or: 9.1e-5 };
-  const E = (a) => Math.sqrt(COS.Or / (a * a * a * a) + COS.Om / (a * a * a) + (1 - COS.Om - COS.Or));
-  const tH = G.MYR_PER_KPC_KMS / COS.H0;                       // Hubble time in Gyr (977.8/H0)
-  function ageAt(a) { const n = 2000; let s = 0; for (let i = 0; i < n; i++) { const x = (i + 0.5) / n, aa = a * x * x; s += 2 * x * a / n / (aa * E(aa)); } return s * tH; }
-  function comoving(z) { const n = 2000; let s = 0; for (let i = 0; i < n; i++) { const zz = (i + 0.5) / n * z; s += 1 / E(1 / (1 + zz)) * z / n; } return s * tH; } // Gly (c/H0 = tH in Gly)
-  const AGE0 = ageAt(1);
-  // slider 0–3000 on log(1 + z), z = 0 … 1100 (the cosmic background), fine enough steps at low z
-  const Z_MAX = 1100, V_MAX = 3000;
-  const zFrom = (v) => Math.pow(10, v / V_MAX * Math.log10(Z_MAX + 1)) - 1;
-  const vFrom = (z) => Math.round(Math.log10(z + 1) / Math.log10(Z_MAX + 1) * V_MAX);
-  const ZEX = [['Virgo cluster', 0.0043], ['3C 273 (first quasar)', 0.158], ['Cosmic noon', 2], ['Most distant luminous quasar (2021)', 7.64], ['JADES-GS-z14-0 (JWST)', 14.32], ['Cosmic background', 1100]];
-  function lookback(zOverride) {
-    const z = zOverride != null ? zOverride : zFrom(+$('#zS').value);
-    const a = 1 / (1 + z), age = ageAt(a), lb = AGE0 - age, dc = comoving(Math.min(z, 1100));
-    $('#zOut').textContent = z < 0.1 ? z.toFixed(4) : z < 10 ? z.toFixed(2) : z.toFixed(1);
-    facts($('#zFacts'), [
-      ['Light left', `<b>${lb < 1 ? Math.round(lb * 1000) + ' million' : lb.toFixed(2) + ' billion'} years ago</b>`],
-      ['Universe’s age then', age < 0.001 ? '~' + sig(age * 1e9, 2) + ' years' : age < 1 ? Math.round(age * 1000) + ' million years' : age.toFixed(2) + ' billion years'],
-      ['Universe’s size then', (a * 100 < 1 ? (a * 100).toFixed(2) : (a * 100).toPrecision(3)) + '% of today'],
-      ['Distance to it now (comoving)', dc.toFixed(dc < 1 ? 3 : 1) + ' billion ly'],
-      ['Wavelengths stretched by', (1 + z).toPrecision(4).replace(/\.?0+$/, '') + '×'],
-    ]);
-    const bar = $('#zBar'), f = age / AGE0;
-    bar.innerHTML = `<div class="zb-track"><span class="zb-fill" style="width:${(f * 100).toFixed(2)}%"></span><span class="zb-mark" style="left:${(f * 100).toFixed(2)}%"></span></div>
-      <div class="zb-labels"><span>Big Bang</span><span>now (${AGE0.toFixed(1)} billion years)</span></div>`;
-  }
-  $('#zS').addEventListener('input', () => { $$('#zEx button').forEach((b) => b.setAttribute('aria-pressed', 'false')); lookback(); });
-  ZEX.forEach(([nm, z]) => {
-    const b = document.createElement('button'); b.type = 'button'; b.textContent = nm; b.setAttribute('aria-pressed', 'false');
-    b.addEventListener('click', () => { $$('#zEx button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); $('#zS').value = vFrom(Math.min(z, Z_MAX)); lookback(z); });
-    $('#zEx').appendChild(b);
-  });
-
-  // Merger
-  const MG = (() => {
-    const m = new window.Merger($('#mgCanvas'));
-    const PRE = {
-      pro: { label: 'Both prograde: long tails', o: { peri: 1.0, tiltA: 15, tiltB: 30, q: 1 } },
-      mix: { label: 'Prograde + retrograde', o: { peri: 1.0, tiltA: 10, tiltB: 170, q: 1 } },
-      minor: { label: 'Minor merger', o: { peri: 0.9, tiltA: 20, tiltB: 40, q: 0.3 } },
-      wide: { label: 'Wide fly-by', o: { peri: 2.6, tiltA: 10, tiltB: 50, q: 1 } },
-    };
-    const sync = () => {
-      const o = m.opts;
-      $('#mgPeri').value = o.peri; $('#mgPeriOut').textContent = Math.round(o.peri * 10) + ' kpc';
-      $('#mgTA').value = o.tiltA; $('#mgTAOut').textContent = o.tiltA + '°' + (o.tiltA < 45 ? ' (prograde)' : o.tiltA > 135 ? ' (retrograde)' : '');
-      $('#mgTB').value = o.tiltB; $('#mgTBOut').textContent = o.tiltB + '°' + (o.tiltB < 45 ? ' (prograde)' : o.tiltB > 135 ? ' (retrograde)' : '');
-      $('#mgQ').value = o.q; $('#mgQOut').textContent = o.q.toFixed(2);
-      $('#mgDF').checked = o.friction;
-    };
-    const play = (on) => { m.play(on); $('#mgPlay').textContent = on ? 'Pause' : 'Play'; $('#mgPlay').setAttribute('aria-pressed', String(on)); };
-    m.onEnd = () => play(false);
-    m.speed = 2;
-    [1, 2, 4].forEach((v) => {
-      const b = document.createElement('button'); b.type = 'button'; b.textContent = v + '×'; b.setAttribute('aria-pressed', String(v === m.speed));
-      b.addEventListener('click', () => { m.speed = v; $$('#mgSpeed button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); });
-      $('#mgSpeed').appendChild(b);
-    });
-    Object.entries(PRE).forEach(([k, p]) => {
-      const b = document.createElement('button'); b.type = 'button'; b.textContent = p.label; b.setAttribute('aria-pressed', String(k === 'pro'));
-      b.addEventListener('click', () => { $$('#mgPresets button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); play(false); m.set(p.o); sync(); play(true); });
-      $('#mgPresets').appendChild(b);
-    });
-    m.set(PRE.pro.o);
-    const inp = (id, key, f) => $(id).addEventListener('input', (e) => { $$('#mgPresets button').forEach((x) => x.setAttribute('aria-pressed', 'false')); play(false); m.set({ [key]: f(+e.target.value) }); sync(); });
-    inp('#mgPeri', 'peri', (v) => v); inp('#mgTA', 'tiltA', (v) => v); inp('#mgTB', 'tiltB', (v) => v); inp('#mgQ', 'q', (v) => v);
-    $('#mgDF').addEventListener('change', (e) => { play(false); m.set({ friction: e.target.checked }); sync(); });
-    $('#mgPlay').addEventListener('click', () => play(!m.running));
-    $('#mgReset').addEventListener('click', () => { play(false); m.reset(); });
-    sync();
-    new ResizeObserver(() => { if (!m.running) m.draw(); }).observe($('#mgCanvas'));
-    // pause when scrolled away, resume when back
-    let resume = false;
-    new IntersectionObserver((e) => {
-      if (!e[0].isIntersecting && m.running) { resume = true; play(false); }
-      else if (e[0].isIntersecting && resume && !$('#evo').hidden) { resume = false; play(true); }
-    }).observe($('#mgCanvas'));
-    return { stop() { play(false); }, draw() { m.draw(); }, m };
-  })();
-  onTab.evo = (on) => { if (on) { lookback(); MG.draw(); } else MG.stop(); };
   const prevTypes = onTab.types; onTab.types = (on) => { prevTypes(on); if (on) { HUB.draw(); dlad(); } };
-  onTab.bang = (on) => { if (window.GXCosmo) window.GXCosmo.setOpen(on); };
-  onTab.life = (on) => { if (window.GXLife) window.GXLife.setOpen(on); };
 
   /* ================= Quiz ================= */
   const QUIZ = [
@@ -801,52 +709,15 @@
     { q: 'A blazar is an active galaxy seen…', a: ['Edge-on through the torus', 'Looking almost straight down its jet', 'From inside the galaxy', 'With no accretion disk'], c: 1, e: 'Relativistic beaming makes the jet’s light dominate and flicker rapidly.' },
     { q: 'With H₀ = 70 km/s/Mpc, a galaxy 100 Mpc away recedes at about…', a: ['70 km/s', '700 km/s', '7,000 km/s', '70,000 km/s'], c: 2, e: 'v = H₀d = 70 × 100 = 7,000 km/s (like the Coma cluster).' },
     { q: 'Why do we see more quasars at large distances than nearby?', a: ['Nearby ones are hidden by dust', 'Looking far away is looking back to when quasars were common', 'Quasars move away from us', 'Our telescopes can’t see nearby objects'], c: 1, e: 'Quasar activity peaked ~10 billion years ago (z ≈ 2), when galaxies had lots of gas to feed their black holes.' },
-    { q: 'The habitable zone is the range of distances where…', a: ['Life definitely exists', 'Liquid water could exist on a planet\'s surface', 'A planet has an atmosphere', 'Stars can form'], c: 1, e: 'It\'s about temperature: not so hot that water boils away, not so cold it freezes. Venus, well inside the inner edge, is not habitable.' },
-    { q: 'Around a red dwarf, the habitable zone is…', a: ['Farther out than around the Sun', 'Much closer in, because the star is dim', 'The same as around the Sun', 'Nonexistent'], c: 1, e: 'Its edges scale as √L. A star 1/400 as bright has its zone 1/20 as far away, close enough that planets usually become tidally locked.' },
-    { q: 'Why are A-type stars poor places to look for complex life?', a: ['Their planets are too cold', 'They live only ~1 billion years, less than life on Earth took to get complex', 'They have no planets', 'They are too far away'], c: 1, e: 'Earth needed ~4 billion years to produce animals. A 2 M☉ star leaves the main sequence after ~1 billion.' },
-    { q: 'Which Drake-equation terms have we actually measured?', a: ['All of them', 'Star formation rate, fraction of stars with planets, and habitable planets per system', 'Only L', 'None of them'], c: 1, e: 'Kepler and other surveys pinned down planets. How often life, intelligence and technology arise is still unknown.' },
-    { q: 'Why is Enceladus a target in the search for life?', a: ['It has a thick oxygen atmosphere', 'It sprays a salty, organic-rich subsurface ocean into space', 'It is in the Sun\'s habitable zone', 'Fossils were found there'], c: 1, e: 'Cassini sampled the plumes: water, salts, organics and molecular hydrogen, a possible energy source for microbes.' },
-    { q: 'Where did the Big Bang happen?', a: ['At the centre of the universe', 'Near the Milky Way', 'Everywhere: all of space was in it', 'At the edge of the universe'], c: 2, e: 'Space itself expanded from a hot, dense state everywhere at once. Every galaxy sees the others receding, so there is no centre.' },
-    { q: 'The cosmic microwave background was emitted at ~3000 K but is 2.7 K today because…', a: ['It lost energy hitting dust', 'Expansion stretched its wavelengths ~1100×', 'It was always 2.7 K', 'Stars absorbed it'], c: 1, e: 'T falls as 1/a: the universe has grown ~1100× since recombination, so 3000 K → 2.7 K.' },
-    { q: 'Why is about 25% of ordinary matter helium?', a: ['Stars made it all', 'In the first minutes, almost every neutron (about 1 per 7 protons) ended up in helium-4', 'Helium is the most stable element', 'It came from the Sun'], c: 1, e: 'Y = 2(n/p)/(1 + n/p) = 2(1/7)/(8/7) = 0.25.' },
-    { q: 'What does dark energy do?', a: ['Holds galaxies together', 'Makes the expansion speed up', 'Slows the expansion', 'Makes up the CMB'], c: 1, e: 'Its density stays constant as space grows while matter thins out, so about 6 billion years ago it began to speed up the expansion.' },
-    { q: 'Roughly what is our universe made of?', a: ['90% stars, 10% gas', '5% ordinary matter, 27% dark matter, 68% dark energy', '50% dark matter, 50% ordinary matter', '68% ordinary matter, 32% dark energy'], c: 1, e: 'Planck 2018: 4.9% ordinary, 26.8% dark matter, 68.3% dark energy.' },
-    { q: 'If the universe had lots of matter and no dark energy (Ω_m = 3), it would…', a: ['Expand faster forever', 'Expand forever, slowing', 'Stop expanding and collapse in a Big Crunch', 'Stay the same size'], c: 2, e: 'Enough gravity halts the expansion and pulls everything back together.' },
-    { q: 'When two spiral galaxies merge, the result is usually…', a: ['A bigger spiral', 'An elliptical galaxy', 'An irregular forever', 'Two separate galaxies'], c: 1, e: 'The orderly disk orbits get scrambled into random orbits; gas is used up in a starburst or blown out.' },
   ];
-  let qi = 0, score = 0, answered = false, seed = 1;
-  const order = (i, n) => { const r = G.rng(i * 31 + seed * 101), a = Array.from({ length: n }, (_, k) => k); for (let k = n - 1; k > 0; k--) { const j = (r() * (k + 1)) | 0; [a[k], a[j]] = [a[j], a[k]]; } return a; };
-  function quiz() {
-    const box = $('#gQuiz');
-    if (qi >= QUIZ.length) {
-      box.innerHTML = `<div class="card"><p class="progress">Done</p><h3>${score} / ${QUIZ.length}</h3><p class="muted">${score / QUIZ.length >= 0.85 ? 'Excellent.' : score / QUIZ.length >= 0.65 ? 'Solid. Review the ones you missed.' : 'Work back through the tabs, then try again.'}</p><div class="actions"><button class="btn btn-primary" type="button" id="gqR">Restart</button></div></div>`;
-      $('#gqR').addEventListener('click', () => { qi = 0; score = 0; seed++; quiz(); }); return;
-    }
-    const q = QUIZ[qi]; answered = false;
-    box.innerHTML = `<form class="card" id="gqF" novalidate><p class="progress">Question ${qi + 1} of ${QUIZ.length} · score ${score}</p>
-      <fieldset><legend>${q.q}</legend>${order(qi, q.a.length).map((i) => `<label class="opt"><input type="radio" name="qa" value="${i}"> ${q.a[i]}</label>`).join('')}</fieldset>
-      <p class="err" id="gqE" hidden>Pick an answer first.</p><p class="fb" id="gqFb" hidden></p>
-      <div class="actions"><button class="btn btn-primary" type="submit" id="gqB">Check</button></div></form>`;
-    const f = $('#gqF');
-    f.addEventListener('change', () => { $('#gqE').hidden = true; });
-    f.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (answered) { qi++; quiz(); return; }
-      const sel = f.querySelector('input:checked'); if (!sel) { $('#gqE').hidden = false; return; }
-      answered = true; const p = +sel.value, ok = p === q.c; if (ok) score++;
-      $$('.opt', f).forEach((o) => { const i = +o.querySelector('input').value; if (i === q.c) o.classList.add('right'); else if (i === p) o.classList.add('wrong'); o.querySelector('input').disabled = true; });
-      const fb = $('#gqFb'); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${q.e}`;
-      $('#gqB').textContent = qi === QUIZ.length - 1 ? 'See score' : 'Next question';
-    });
-  }
-  quiz();
+  window.SLQuiz.mount($('#gQuiz'), QUIZ);
 
   /* ================= Theme + boot ================= */
-  const redraw = () => { if (!$('#mw').hidden) { RC.draw(); MW.kick(); } if (!$('#agn').hidden) AGN.draw(); if (!$('#types').hidden) HUB.draw(); if (!$('#bang').hidden && window.GXCosmo) window.GXCosmo.redraw(); };
+  const redraw = () => { if (!$('#mw').hidden) { RC.draw(); MW.kick(); } if (!$('#agn').hidden) AGN.draw(); if (!$('#types').hidden) HUB.draw(); };
   matchMedia('(prefers-color-scheme: light)').addEventListener('change', redraw);
   new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   const ids = tabs.map((t) => t.getAttribute('aria-controls'));
   const h = location.hash.slice(1);
   showTab(ids.includes(h) ? h : (ids.includes(store.get('tab')) ? store.get('tab') : 'mw'));
-  window.__gx = { MW, RC, SGR, HUB, MG, ageAt, comoving, AGE0 };
+  window.__gx = { MW, RC, SGR, HUB };
 })();

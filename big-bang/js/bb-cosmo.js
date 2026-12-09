@@ -1,4 +1,4 @@
-/* Galaxies — gx-cosmo.js: the Big Bang
+/* Big Bang — bb-cosmo.js
  * - No centre: an expanding field of galaxies seen from any galaxy you pick
  * - Build a universe: scale factor a(t) from the Friedmann equation for any mix of
  *   matter and dark energy (aligned at today)
@@ -28,16 +28,8 @@
     return x.toLocaleString('en-US', { maximumSignificantDigits: n });
   }
 
-  // Planck 2018-like flat ΛCDM
-  const COS = { H0: 67.7, Om: 0.31, Or: 9.1e-5 };
-  const TH = 977.79 / COS.H0;                     // Hubble time, Gyr
-  const E = (a) => Math.sqrt(COS.Or / a ** 4 + COS.Om / a ** 3 + (1 - COS.Om - COS.Or));
-  function ageAt(a) { const n = 1500; let s = 0; for (let i = 0; i < n; i++) { const x = (i + 0.5) / n, aa = a * x * x; s += 2 * x * a / n / (aa * E(aa)); } return s * TH; }
-  const AGE0 = ageAt(1);
-  // critical density ρc = 3H0² / 8πG
-  const H0SI = COS.H0 * 1e3 / 3.0857e22, RHO_C = 3 * H0SI * H0SI / (8 * Math.PI * 6.6743e-11);
-  // scale factor at a cosmic time t (Gyr), by bisection in log a
-  function aAt(tGyr) { let lo = -12, hi = 0.5; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (ageAt(Math.pow(10, m)) < tGyr) lo = m; else hi = m; } return Math.pow(10, (lo + hi) / 2); }
+  // Planck 2018-like flat ΛCDM, shared with the Universe page (shared/cosmo.js)
+  const { COS, TH, ageAt, aAt, AGE0, RHO_C } = global.SLCosmo;
 
   /* ---------- 1. No centre ---------- */
   const Expand = (() => {
@@ -379,9 +371,17 @@
     $('#tlS').addEventListener('input', () => { selIdx = null; timeline(); });
     marks();
   }
-  global.GXCosmo = {
-    setOpen(on) { if (on) { init(); Fate.draw(); cmb(); cmbMap(); bbn(); timeline(); } if (Expand) Expand.setOpen(on); },
-    redraw() { Fate.draw(); cmb(); bbn(); },
+  // called by bb-app.js on every tab switch: draw only what the open tab shows (hidden SVGs have no size)
+  let tab = null;
+  global.BBCosmo = {
+    show(id) {
+      tab = id; init();
+      if (Expand) Expand.setOpen(id === 'expansion');
+      if (id === 'expansion') Fate.draw();
+      if (id === 'cmb') { cmb(); cmbMap(); }
+      if (id === 'history') { bbn(); timeline(); }
+    },
+    redraw() { if (tab === 'expansion') Fate.draw(); if (tab === 'cmb') cmb(); if (tab === 'history') bbn(); },
     Fate, ageAt, aAt, tempAt, AGE0,
   };
 })(window);

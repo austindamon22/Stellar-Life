@@ -651,3 +651,11 @@ main a:not([class]) { color: var(--accent); text-underline-offset: 2px; }
 input[type=range] { box-sizing: border-box; max-width: 100%; margin-inline: 0; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) output { color: #8f4f05; } }
 :root[data-theme="light"] output { color: #8f4f05; }
+/* phone tab bar with a fade + chevron on each side that hides tabs (class and fade-l/-r set by shared/tabs.js) */
+@media (max-width: 699px) {
+  .tabs.tabs-fade { -webkit-mask-image: none; mask-image: none; padding-right: 0; scroll-padding-inline: 40px; }
+  .tabs.tabs-fade::before, .tabs.tabs-fade::after { content: '‹'; position: sticky; z-index: 1; flex: 0 0 34px; display: flex; align-items: center; font-size: 1.35rem; line-height: 1; color: var(--muted); pointer-events: none; opacity: 0; transition: opacity .2s; }
+  .tabs.tabs-fade::before { left: 0; margin-right: -34px; justify-content: flex-start; background: linear-gradient(90deg, var(--bg) 45%, transparent); }
+  .tabs.tabs-fade::after { content: '›'; right: 0; margin-left: -34px; justify-content: flex-end; background: linear-gradient(270deg, var(--bg) 45%, transparent); }
+  .tabs.tabs-fade.fade-l::before, .tabs.tabs-fade.fade-r::after { opacity: 1; }
+}

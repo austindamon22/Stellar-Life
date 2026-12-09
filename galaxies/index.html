@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Galaxies &amp; Cosmology · Stellar Life</title>
-<meta name="description" content="Interactive galaxies: the Milky Way in 3D, rotation curves and dark matter, weighing Sgr A*, Hubble types, active galaxies and quasars, Hubble's law and galaxy collisions.">
+<title>Galaxies · Stellar Life</title>
+<meta name="description" content="Interactive galaxies: the Milky Way in 3D, rotation curves and dark matter, weighing Sgr A*, Hubble types and distances, Hubble's law, and active galaxies and quasars.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
@@ -12,10 +12,7 @@
 <style>
   /* page-local additions */
   @media (max-width: 560px) { #mw .gx-fig .gx-box { aspect-ratio: 4 / 3.2; } }
-  .cmb-map { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; }
   .gx-solo { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
-  /* timeline: notes in place of a temperature before inflation ends */
-  .tl-out .tl-T small { display: inline-block; font-size: 0.6em; font-weight: 500; line-height: 1.4; }
 </style>
 </head>
 <body>
@@ -26,7 +23,10 @@
   <div class="site-links">
     <a href="../stars/index.html">Stars</a>
     <a href="../blackholes/index.html">Black holes</a>
-    <a href="index.html" aria-current="page">Galaxies &amp; cosmology</a>
+    <a href="index.html" aria-current="page">Galaxies</a>
+    <a href="../universe/index.html">Universe</a>
+    <a href="../big-bang/index.html">Big Bang</a>
+    <a href="../life/index.html">Life</a>
     <a href="../solar-system/earth/index.html">Earth</a>
     <a href="../solar-system/small-bodies/index.html">Small bodies</a>
     <a href="../tools/index.html">Tools</a>
@@ -39,8 +39,8 @@
     <div class="brand">
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 16c4-6 12-4 12 2s-9 9-14 6S4 13 9 7s16-3 18 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="2.6" fill="currentColor"/></svg>
       <div>
-        <h1>Galaxies &amp; Cosmology</h1>
-        <p class="tagline">The Milky Way, the galaxies beyond it, the monsters at their centres, and how they grew. How we know.</p>
+        <h1>Galaxies</h1>
+        <p class="tagline">The Milky Way, the galaxies beyond it and the monsters at their centres. How we know.</p>
       </div>
     </div>
   </div>
@@ -51,9 +51,6 @@
     <button role="tab" id="tab-mw" aria-controls="mw" aria-selected="true">The Milky Way</button>
     <button role="tab" id="tab-types" aria-controls="types" aria-selected="false">Galaxy types</button>
     <button role="tab" id="tab-agn" aria-controls="agn" aria-selected="false">Active galaxies</button>
-    <button role="tab" id="tab-evo" aria-controls="evo" aria-selected="false">Evolution</button>
-    <button role="tab" id="tab-bang" aria-controls="bang" aria-selected="false">The Big Bang</button>
-    <button role="tab" id="tab-life" aria-controls="life" aria-selected="false">Life in the universe</button>
     <button role="tab" id="tab-gquiz" aria-controls="gquiz" aria-selected="false">Quiz</button>
   </nav>
 
@@ -256,15 +253,8 @@
     <div class="gx-block gx-two">
       <div>
         <h3>What powers a quasar?</h3>
-        <p class="sub">Gas spiralling into a black hole can turn ~6–40% of its mass-energy into light (E = εmc²), far more than fusion's 0.7%.</p>
-        <label for="qL" class="probe-label">Quasar luminosity <output id="qLOut"></output></label>
-        <input id="qL" type="range" min="37" max="41.5" step="0.05" value="40">
-        <label for="qEff" class="probe-label">Efficiency ε <output id="qEffOut"></output></label>
-        <input id="qEff" type="range" min="0.057" max="0.42" step="0.001" value="0.1">
-        <label for="qM" class="probe-label">Black hole mass <output id="qMOut"></output></label>
-        <input id="qM" type="range" min="6" max="10.5" step="0.05" value="9">
-        <dl class="facts" id="qOut"></dl>
-        <p class="note">ε = 5.7% for a non-spinning hole (gas falls in from 3 r<sub>s</sub>), up to 42% for a maximally spinning one. Eddington limit L<sub>Edd</sub> ≈ 1.26 × 10<sup>31</sup> W × (M/M☉): above it, radiation pressure pushes the gas away.</p>
+        <p class="sub">Gas spiralling into a supermassive black hole heats up and glows before it crosses the horizon. That can turn ~6–40% of its mass-energy into light (E = εmc²), far more than fusion's 0.7%, which is how a region the size of the Solar System outshines a whole galaxy.</p>
+        <p>How fast a black hole can eat, the Eddington limit, what each part of the engine emits and how quasars grew so early: see <a href="../blackholes/index.html#feeding">Black holes → Feeding</a>.</p>
       </div>
       <div>
         <h3>How big is the engine?</h3>
@@ -284,210 +274,6 @@
     </div>
   </section>
 
-  <!-- ========== Evolution ========== -->
-  <section id="evo" role="tabpanel" aria-labelledby="tab-evo" class="panel" hidden>
-    <div class="panel-intro">
-      <h2>Looking back in time</h2>
-      <p>Light from distant galaxies is old, so telescopes are time machines: the farther we look, the younger the galaxies. Hubble's law turns a redshift into a distance and an age.</p>
-    </div>
-    <div class="gx-block">
-      <div class="hr-head"><h3>Redshift → lookback time</h3><p class="sub">Pick a redshift and see when the light left. Flat universe with Planck 2018 values: H<sub>0</sub> = 67.7 km/s/Mpc, 31% matter, 69% dark energy.</p></div>
-      <div class="gx-two">
-        <div class="gx-ctrl">
-          <label for="zS" class="probe-label">Redshift z <output id="zOut"></output></label>
-          <input id="zS" type="range" min="0" max="3000" step="1" value="652">
-          <div class="seg" role="group" aria-label="Examples" id="zEx"></div>
-        </div>
-        <div><div class="z-bar" id="zBar"></div><dl class="facts" id="zFacts"></dl></div>
-      </div>
-      <p class="note">Common mistake: z = 7 does <b>not</b> mean 7 times the speed of light. v = cz only works for small z. At large z, redshift measures how much space has stretched while the light travelled: 1 + z = (size of universe now) / (size then).</p>
-    </div>
-
-    <div class="gx-block">
-      <div class="hr-head"><h3>Galaxy collision</h3><p class="sub">Two disk galaxies swing past each other. Gravity's pull is stronger on the near side than the far side (tides), which flings out long tails of stars. Drag to rotate.</p></div>
-      <div class="gx-two">
-        <div class="gx-box gx-box-sq"><canvas id="mgCanvas" aria-label="Simulated collision of two disk galaxies"></canvas></div>
-        <div class="gx-ctrl">
-          <div class="seg" role="group" aria-label="Presets" id="mgPresets"></div>
-          <div class="gx-btns"><button type="button" class="btn btn-primary" id="mgPlay">Play</button><button type="button" class="btn" id="mgReset">Reset</button></div>
-          <p class="probe-label">Speed</p>
-          <div class="seg" role="group" aria-label="Simulation speed" id="mgSpeed"></div>
-          <label for="mgPeri" class="probe-label">Closest approach <output id="mgPeriOut"></output></label>
-          <input id="mgPeri" type="range" min="0.4" max="3" step="0.1" value="1">
-          <label for="mgTA" class="probe-label">Blue galaxy's tilt <output id="mgTAOut"></output></label>
-          <input id="mgTA" type="range" min="0" max="180" step="5" value="15">
-          <label for="mgTB" class="probe-label">Gold galaxy's tilt <output id="mgTBOut"></output></label>
-          <input id="mgTB" type="range" min="0" max="180" step="5" value="60">
-          <label for="mgQ" class="probe-label">Gold / blue mass <output id="mgQOut"></output></label>
-          <input id="mgQ" type="range" min="0.2" max="1" step="0.05" value="1">
-          <label class="toggle" for="mgDF"><input id="mgDF" type="checkbox" checked><span class="track" aria-hidden="true"></span>Dynamical friction (lets them merge)</label>
-          <p class="note">Tilt 0° = disk spins the same way the galaxies orbit (prograde): long tails. 180° = retrograde: almost no tails. Model: Toomre &amp; Toomre (1972) restricted N-body, ~8,400 stars; real mergers also have gas that crashes, makes starbursts, and feeds the black holes.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="gx-block">
-      <h3>How galaxies grew</h3>
-      <div class="bh-feats">
-        <div class="bh-feat gx-card"><b>Small first, big later</b><span>The first galaxies were small, clumpy and blue. Big galaxies were built by merging many small ones ("hierarchical" growth).</span></div>
-        <div class="bh-feat gx-card"><b>Cosmic noon</b><span>Star formation across the universe peaked ~10 billion years ago (z ≈ 2), the same era quasars were most common. Today's rate is ~10× lower.</span></div>
-        <div class="bh-feat gx-card"><b>Mergers make ellipticals</b><span>Two spirals that merge scramble their orderly orbits into a puffy, random swarm: an elliptical. Older estimates said the Milky Way and Andromeda merge in ~4.5 billion years; a 2025 study with Gaia and Hubble data gives only about even odds within 10 billion years.</span></div>
-        <div class="bh-feat gx-card"><b>The cosmic web</b><span>Galaxies gather in groups, clusters and superclusters strung along filaments around huge voids. The Milky Way is in the Local Group, at the edge of the Virgo Supercluster (part of Laniakea).</span></div>
-        <div class="bh-feat gx-card"><b>Dark matter is the scaffolding</b><span>Gas collected in the dark-matter clumps first; galaxies formed inside them. Clusters hold ~5–10× more dark matter than visible matter.</span></div>
-        <div class="bh-feat gx-card"><b>Lensing weighs clusters</b><span>A cluster's mass bends light from galaxies behind it into arcs (gravitational lensing). The bending gives the total mass, dark matter included: far more than the stars and hot gas.</span></div>
-        <div class="bh-feat gx-card"><b>What is dark matter?</b><span>Not dim stars or black holes (MACHOs): microlensing surveys found far too few. Probably an unknown particle (WIMPs, axions), but every detector so far has come up empty.</span></div>
-        <div class="bh-feat gx-card"><b>JWST surprise</b><span>The James Webb Space Telescope finds bright galaxies already at z &gt; 10, earlier and more of them than many models predicted. Active research.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== Big Bang ========== -->
-  <section id="bang" role="tabpanel" aria-labelledby="tab-bang" class="panel" hidden>
-    <div class="panel-intro">
-      <h2>The Big Bang</h2>
-      <p>Not an explosion at a point in space, but space itself stretching everywhere at once, starting hot and dense 13.8 billion years ago. Three pieces of evidence: the expansion (Hubble's law), the cosmic microwave background, and the amount of helium.</p>
-    </div>
-
-    <div class="gx-two">
-      <div class="gx-box gx-box-sq"><canvas id="xpCanvas" aria-label="Expanding field of galaxies seen from the galaxy you pick. Click a galaxy to stand on it."></canvas></div>
-      <div class="gx-ctrl">
-        <h3>There is no centre</h3>
-        <p class="sub">Click any galaxy to stand on it. Arrows show how fast the others recede: always proportional to distance (Hubble's law), whichever galaxy you pick. Every observer sees themselves at the "centre", so there isn't one.</p>
-        <div class="tr-callout"><div><p class="h">Common mistake</p><p><b>"The Big Bang happened somewhere."</b> It happened everywhere: every point in today's universe was part of it.</p></div><div><p class="h">Common mistake</p><p><b>"Galaxies fly through space."</b> Mostly, space between them stretches. Galaxies themselves, and the Solar System, do not expand: gravity holds them together.</p></div></div>
-      </div>
-    </div>
-
-    <div class="gx-block">
-      <div class="hr-head"><h3>Build a universe</h3><p class="sub">The future depends on what the universe contains. Matter's gravity slows the expansion; dark energy speeds it up. Curves are lined up at "today".</p></div>
-      <div class="gx-two">
-        <div class="gx-svgbox"><svg id="fateSvg" viewBox="0 0 620 360" role="img" aria-label="Size of the universe against time for the chosen contents"></svg></div>
-        <div class="gx-ctrl">
-          <div class="seg" role="group" aria-label="Universes" id="fatePre"></div>
-          <label for="fOm" class="probe-label">Matter (normal + dark), Ω<sub>m</sub> <output id="fOmOut"></output></label>
-          <input id="fOm" type="range" min="0" max="3" step="0.01" value="0.31">
-          <label for="fOL" class="probe-label">Dark energy, Ω<sub>Λ</sub> <output id="fOLOut"></output></label>
-          <input id="fOL" type="range" min="0" max="1.5" step="0.01" value="0.69">
-          <dl class="facts" id="fateOut"></dl>
-          <div class="mix-bar" aria-label="What our universe is made of"><span style="flex:4.9;background:#ffd166">5%</span><span style="flex:26.8;background:#a98bff">27% DM</span><span style="flex:68.3;background:#5aa6ff">68% dark energy</span></div>
-          <p class="note">Our universe (Planck 2018): 4.9% ordinary matter, 26.8% dark matter, 68.3% dark energy. Friedmann equation: (da/dt)² = H<sub>0</sub>²(Ω<sub>r</sub>/a² + Ω<sub>m</sub>/a + Ω<sub>k</sub> + Ω<sub>Λ</sub>a²). Critical density ρ<sub>c</sub> = 3H<sub>0</sub>²/8πG ≈ 8.6 × 10<sup>−27</sup> kg/m³, about 5 hydrogen atoms per cubic metre; Ω is density divided by ρ<sub>c</sub>.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="gx-block">
-      <div class="hr-head"><h3>The cosmic background, cooling</h3><p class="sub">When the universe became transparent, it glowed at ~3000 K like a red-orange star. Expansion has since stretched that light 1,100 times longer into microwaves at 2.725 K. Slide back in time.</p></div>
-      <div class="gx-two">
-        <div class="gx-svgbox"><svg id="cmbSvg" viewBox="0 0 620 300" role="img" aria-label="Blackbody spectrum of the cosmic background at the chosen redshift"></svg></div>
-        <div class="gx-ctrl">
-          <label for="cmbZ" class="probe-label">Redshift z <output id="cmbZOut"></output></label>
-          <input id="cmbZ" type="range" min="0" max="1000" step="1" value="0">
-          <div class="cmb-sw"><span id="cmbSwatch"></span><p id="cmbSwatchT" class="note"></p></div>
-          <dl class="facts" id="cmbOut"></dl>
-          <p class="note">Why it's evidence: the background is the most perfect blackbody ever measured (COBE, 1990), the same in every direction to 1 part in 100,000. A hot, dense early universe explains it; nothing else does.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="gx-block">
-      <div class="hr-head"><h3>Ripples in the background</h3><p class="sub">The whole sky, flattened into an oval like a world map.</p></div>
-      <div class="gx-two">
-        <figure class="gx-fig"><canvas id="cmbMap" class="cmb-map" width="480" height="240" aria-label="Illustrative all-sky map of small temperature ripples in the cosmic background"></canvas>
-          <figcaption class="note">Illustrative pattern, not real data. Red is slightly warmer, blue slightly cooler.</figcaption></figure>
-        <div class="gx-ctrl">
-          <p>The background's temperature varies across the sky by only about 1 part in 100,000 (tens of millionths of a kelvin). COBE first detected these ripples in 1992; WMAP and Planck mapped them in detail.</p>
-          <p>They are the seeds of structure: slightly denser regions that gravity later grew into galaxies and clusters. The typical size of the ripples on the sky shows the universe is flat, and their pattern pins down its age and contents.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="gx-block">
-      <div class="hr-head"><h3>Where the helium came from</h3><p class="sub">Stars can't have made it all: about a quarter of ordinary matter is helium everywhere, even in the oldest stars. It was made in the first few minutes.</p></div>
-      <div class="gx-two">
-        <div class="gx-ctrl">
-          <label for="npR" class="probe-label">Neutrons : protons when fusion starts <output id="npOut"></output></label>
-          <input id="npR" type="range" min="0.02" max="1" step="0.001" value="0.143">
-          <p id="bbnMath" class="note"></p>
-          <ol class="gx-steps"><li>At 1 second, weak reactions stop: about 1 neutron per 6 protons (neutrons are heavier, so fewer).</li><li>Free neutrons decay (half-life ~10 min) while the universe is still too hot for deuterium to survive, leaving ~1 : 7 by ~3 minutes.</li><li>Then deuterium survives and almost every neutron ends up in helium-4. Fusion stops by ~20 minutes: too cool, too thin.</li></ol>
-        </div>
-        <div class="gx-svgbox"><svg id="bbnSvg" viewBox="0 0 420 180" role="img" aria-label="Pie chart of helium and hydrogen by mass"></svg></div>
-      </div>
-    </div>
-
-    <div class="gx-block">
-      <div class="hr-head"><h3>Timeline: from the Planck time to today</h3><p class="sub">Three scales joined at the dashed breaks: log time to 1 year, a more stretched log scale to 100 million years, then ordinary (linear) time to today. Drag, or pick an epoch.</p></div>
-      <div class="tl-wrap">
-        <div class="tl-marks" id="tlMarks"></div>
-        <input id="tlS" type="range" min="0" max="1000" step="1" value="500" aria-label="Time since the Big Bang (log scale)">
-        <div class="tl-labels" id="tlLabels" aria-hidden="true"></div>
-        <div class="seg tl-chips" role="group" aria-label="Epochs" id="tlChips"></div>
-      </div>
-      <div class="tl-out" id="tlOut" aria-live="polite"></div>
-      <p class="note">Temperatures: T = 2.725 K × (1 + z) from the expansion model, extended before 1 second as T ≈ 1.3 × 10¹⁰ K / √(t in seconds). Ignores small effects such as electron–positron annihilation reheating the photons. Earliest times are theory, not observation.</p>
-    </div>
-    <div class="gx-block">
-      <h3>Cross-checks and big questions</h3>
-      <div class="bh-feats">
-        <div class="bh-feat gx-card"><b>The ages agree</b><span>The oldest globular clusters are ~12–13 billion years old (from their main-sequence turnoffs, as in Stellar Life's Clusters tab), and the oldest white dwarfs ~12–13 billion. Both just fit inside the 13.8-billion-year age from the expansion. If any star were older than the universe, the model would be broken.</span></div>
-        <div class="bh-feat gx-card"><b>Why is the universe so flat?</b><span>Its density is within ~1% of critical. Any early difference would have grown hugely, so it must have started fantastically close. Inflation explains it by stretching any curvature flat.</span></div>
-        <div class="bh-feat gx-card"><b>Why is there any matter?</b><span>The hot early universe made matter and antimatter in pairs, and almost all of it annihilated into light. For roughly every billion pairs, one extra matter particle was left over: everything we are made of is that leftover. Known physics doesn't make enough of this imbalance; its origin is unknown.</span></div>
-        <div class="bh-feat gx-card"><b>The anthropic principle</b><span>Many constants seem tuned for life: a little different and there'd be no stable stars or no carbon. One view: we can only find ourselves in a universe that allows observers. Whether that explains anything is debated.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== Life ========== -->
-  <section id="life" role="tabpanel" aria-labelledby="tab-life" class="panel" hidden>
-    <div class="panel-intro">
-      <h2>Is anyone out there?</h2>
-      <p>Life as we know it needs liquid water, an energy source and time. Pick a star and a planet and see whether it could hold water, then estimate how many civilizations might share our galaxy.</p>
-    </div>
-    <div class="gx-two">
-      <div class="gx-box gx-box-sq"><canvas id="hzCanvas" aria-label="Top-down view of a star, its habitable zone and a planet's orbit"></canvas></div>
-      <div class="gx-ctrl">
-        <h3>The habitable zone</h3>
-        <p class="probe-label">Star</p>
-        <div class="seg" role="group" aria-label="Star type" id="hzStars"></div>
-        <p class="probe-label">Real planets</p>
-        <div class="seg" role="group" aria-label="Real planets" id="hzPlanets"></div>
-        <label for="hzD" class="probe-label">Planet's distance <output id="hzDOut"></output></label>
-        <input id="hzD" type="range" min="0" max="1000" step="1">
-        <label for="hzA" class="probe-label">Albedo (fraction of light reflected) <output id="hzAOut"></output></label>
-        <input id="hzA" type="range" min="0" max="0.9" step="0.01" value="0.3">
-        <dl class="facts" id="hzOut"></dl>
-        <p class="note" id="hzNote"></p>
-        <p class="formula">T<sub>eq</sub> = 278.6 K × (1 − A)<sup>¼</sup> L<sup>¼</sup> / √d &nbsp;·&nbsp; zone ≈ 0.99√L to 1.67√L&nbsp;AU</p>
-        <p class="note">Zone edges from Kopparapu et al. (2013), conservative limits: inner edge where a moist / runaway greenhouse drives the oceans off, outer edge where even a thick CO₂ atmosphere can't keep water liquid. Scaled with √L; real edges also shift with the star's colour. The equilibrium temperature ignores the greenhouse effect, which is why Earth's comes out at a frozen 255 K.</p>
-      </div>
-    </div>
-
-    <div class="gx-block">
-      <div class="hr-head"><h3>The Drake equation</h3><p class="sub">Frank Drake's 1961 way of organizing our ignorance: N = R* × f<sub>p</sub> × n<sub>e</sub> × f<sub>l</sub> × f<sub>i</sub> × f<sub>c</sub> × L. The first three are now measured; the last four are guesses.</p></div>
-      <div class="gx-two">
-        <div class="gx-ctrl"><div class="seg" role="group" aria-label="Estimates" id="dkPre"></div><div id="dkTerms" class="dk-terms"></div></div>
-        <div class="dk-result">
-          <p class="h">Civilizations signalling in the Milky Way now</p>
-          <p class="dk-n" id="dkN"></p>
-          <p id="dkMsg"></p>
-          <div class="tr-callout"><div><p class="h">Measured</p><p>R* ≈ 1.5–3 stars per year. Kepler showed nearly every star has planets (f<sub>p</sub> ≈ 1), and roughly 10–40% of Sun-like stars have a rocky planet in the habitable zone.</p></div><div><p class="h">Unknown</p><p>How easily life starts, whether it gets smart, and how long civilizations last could each be anything from ~1 to almost 0. The answer spans from "none but us" to millions.</p></div></div>
-          <p class="note">The Fermi paradox: if civilizations were common and long-lived, why haven't we seen any? Possible answers range from "life is rare" to "they don't last" to "we haven't looked enough". SETI has searched only a tiny fraction of stars and frequencies.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="gx-block">
-      <h3>Where to look in our Solar System</h3>
-      <div class="bh-feats">
-        <div class="bh-feat gx-card"><b>Mars</b><span>Had rivers and lakes ~3.5 billion years ago. Rovers find organic molecules and ancient lakebeds; any life today would be underground.</span></div>
-        <div class="bh-feat gx-card"><b>Europa</b><span>Jupiter's moon hides a salty ocean under its ice, kept liquid by tidal heating. NASA's Europa Clipper arrives in 2030.</span></div>
-        <div class="bh-feat gx-card"><b>Enceladus</b><span>Saturn's small moon sprays its ocean into space. Cassini flew through the plumes and found water, salts, organics and hydrogen: food for microbes on Earth.</span></div>
-        <div class="bh-feat gx-card"><b>Titan</b><span>Lakes of liquid methane and a thick atmosphere; a water ocean deep inside. NASA's Dragonfly drone launches in 2028.</span></div>
-        <div class="bh-feat gx-card"><b>Life's ingredients are common</b><span>The Miller–Urey experiment (1952) made amino acids from simple gases and sparks. Meteorites carry amino acids; space is full of organic molecules.</span></div>
-        <div class="bh-feat gx-card"><b>Extremophiles</b><span>Earth microbes live in boiling vents, acid, ice and rock kilometres down. Life's range is wider than "Earth-like" suggests.</span></div>
-      </div>
-      <div class="tr-callout"><div><p class="h">Common mistake</p><p><b>"Near the habitable zone" or even in it doesn't mean habitable.</b> Venus sits well inside the inner edge and is 737 K; Mars is inside the outer edge and frozen. The zone only says liquid water is <i>possible</i> on the surface with a suitable atmosphere.</p></div><div><p class="h">What we know now</p><p>JWST reads exoplanet atmospheres. Claims of possible biosignature gases (e.g. on K2-18 b) have so far not held up to scrutiny; the hunt for oxygen plus methane together goes on.</p></div></div>
-    </div>
-  </section>
-
   <section id="gquiz" role="tabpanel" aria-labelledby="tab-gquiz" class="panel" hidden>
     <div class="panel-intro"><h2>Quiz</h2><p>Test what you've learned. Each answer explains the why.</p></div>
     <div id="gQuiz" class="quiz"></div>
@@ -496,13 +282,11 @@
 
 <footer class="wrap foot">
   <p>Models are simplified and sized from published measurements.</p>
-  <p class="site-foot-links"><a href="../sources.html">Sources &amp; simplifications</a><a href="../stars/index.html">← Life of a Star</a></p>
+  <p class="site-foot-links"><a href="../sources.html#galaxies">Sources &amp; simplifications</a><a href="../stars/index.html">← Life of a Star</a><a href="../universe/index.html">The Universe of Galaxies →</a></p>
 </footer>
 
 <script src="js/gx-core.js"></script>
-<script src="js/gx-merger.js"></script>
-<script src="js/gx-cosmo.js"></script>
-<script src="js/gx-life.js"></script>
+<script src="../shared/quiz.js"></script>
 <script src="js/gx-app.js"></script>
 </body>
 </html>
